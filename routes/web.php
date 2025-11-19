@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FakultasController;
@@ -60,6 +61,12 @@ Route::post('mahasiswa/store', [MahasiswaController::class, 'store'])->name('mah
 route::get('mahasiswa/edit/{mahasiswa}',[MahasiswaController::class,'edit'])->name('mahasiswa.edit');
 route::post('mahasiswa/update/{mahasiswa}',[MahasiswaController::class,'update'])->name('mahasiswa.update');
 Route::get('mahasiswa/hapus/{mahasiswa}',[MahasiswaController::class,'destroy'])->name('mahasiswa.hapus');
+
+Route::get('/register', [AuthController::class,'formRegister'])->name('register');
+Route::post('/post-register', [AuthController::class,'post'])->name('post');
+
+Route::get('/login',[AuthController::class,'formLogin'])->name('login');
+Route::post('/post-login', [AuthController::class,'postLogin'])->name('post');
 
 
 
